@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gupta Kitchen - Menu Card</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background: #FFF8E1; padding: 15px; }
+      .menu-card { max-width: 1000px; margin: 0 auto; background: white; border: 8px double #E91E63; box-shadow: 0 10px 30px rgba(0,0,0,0.15); overflow: hidden; }
+
+      .menu-header { text-align: center; padding: 25px 20px 15px; background: #FCE4EC; }
+      .menu-header h1 { font-size: 38px; color: #C2185B; margin-bottom: 5px; }
+      .pure-veg { background: #2E7D32; color: white; display: inline-block; padding: 4px 12px; border-radius: 15px; font-size: 13px; margin-top: 5px; }
+      .address { font-size: 13px; color: #5D4037; margin-top: 6px; font-weight: bold; }
+      .timing { font-size: 13px; color: #5D4037; margin-top: 3px; font-weight: bold; }
+
+      /* 2 Column Layout */
+      .menu-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 20px; background: #FFFDE7; }
+      .column { padding: 0 10px; }
+
+      /* Category Header - Pink Strip Ab */
+      .category { margin-bottom: 20px; }
+      .cat-title { background: linear-gradient(90deg, #E91E63, #F06292); color: white; padding: 6px 10px; font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+
+      .item { display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0; border-bottom: 1px dotted #999; }
+      .item:last-child { border-bottom: none; }
+      .item-name { color: #212121; flex: 1; }
+      .item-price { color: #D32F2F; font-weight: bold; white-space: nowrap; margin-left: 10px; }
+      .item-note { font-size: 11px; color: #666; font-style: italic; }
+
+      @media (max-width: 768px) {
+        .menu-body { grid-template-columns: 1fr; }
+        .menu-header h1 { font-size: 32px; }
+      }
+    </style>
+</head>
+<body>
+    <div class="menu-card">
+        <div class="menu-header">
+            <h1>GUPTA KITCHEN</h1>
+            <div class="pure-veg">100% PURE VEG</div>
+            <p class="address">📍 Shop No. 12, Gali No 5, Near Hanuman Mandir, Andheri West, Mumbai - 400058</p>
+            <p class="timing">⏰ 11 AM - 11 PM</p>
+        </div>
+
+        <div class="menu-body">
+            <!-- LEFT COLUMN -->
+            <div class="column">
+                <div class="category">
+                    <div class="cat-title">SNACKS</div>
+                    <div class="item"><span class="item-name">1. Idli</span><span class="item-price">50/-</span></div>
+                    <div class="item"><span class="item-name">2. Idli Chatni</span><span class="item-price">50/-</span></div>
+                    <div class="item"><span class="item-name">3. Idli Fry</span><span class="item-price">60/-</span></div>
+                    <div class="item"><span class="item-name">4. Dahi Idli</span><span class="item-price">80/-</span></div>
+                    <div class="item"><span class="item-name">5. Vada Sambhar</span><span class="item-price">60/-</span></div>
+                    <div class="item"><span class="item-name">6. Potato Vada</span><span class="item-price">60/-</span></div>
+                    <div class="item"><span class="item-name">7. Potato Chips</span><span class="item-price">60/-</span></div>
+                    <div class="item"><span class="item-name">8. Dahi Misal</span><span class="item-price">60/-</span></div>
+                    <div class="item"><span class="item-name">9. Upama <span class="item-note">(Morning Only)</span></span><span class="item-price">50/-</span></div>
+                    <div class="item"><span class="item-name">10. Misal Pav</span><span class="item-price">60/-</span></div>
+                </div>
+
+                <div class="category">
+                    <div class="cat-title">DOSA</div>
+                    <div class="item"><span class="item-name">1. Sada Dosa</span><span class="item-price">50/-</span></div>
+                    <div class="item"><span class="item-name">2. Butter Sada Dosa</span><span class="item-price">70/-</span></div>
+                    <div class="item"><span class="item-name">3. Masala Dosa</span><span class="item-price">60/-</span></div>
+                    <div class="item"><span class="item-name">4. Butter Masala Dosa</span><span class="item-price">80/-</span></div>
+                    <div class="item"><span class="item-name">5. Mysore Masala Dosa</span><span class="item-price">80/-</span></div>
+                    <div class="item"><span class="item-name">6. Paper Sada Dosa</span><span class="item-price">80/-</span></div>
+                    <div class="item"><span class="item-name">7. Paper Masala Dosa</span><span class="item-price">100/-</span></div>
+                    <div class="item"><span class="item-name">8. Rava Masala Dosa</span><span class="item-price">100/-</span></div>
+                    <div class="item"><span class="item-name">9. Onion Rava Dosa</span><span class="item-price">90/-</span></div>
+                    <div class="item"><span class="item-name">10. Uttappa</span><span class="item-price">60/-</span></div>
+                    <div class="item"><span class="item-name">11. Butter Uttappa</span><span class="item-price">80/-</span></div>
+                    <div class="item"><span class="item-name">12. Onion Uttappa</span><span class="item-price">100/-</span></div>
+                </div>
+
+                <div class="category">
+                    <div class="cat-title">SANDWICHES</div>
+                    <div class="item"><span class="item-name">1. Veg. Sandwich</span><span class="item-price">50/-</span></div>
+                    <div class="item"><span class="item-name">2. Cheese Sandwich</span><span class="item-price">80/-</span></div>
+                    <div class="item"><span class="item-name">3. Veg. Cheese Sandwich</span><span class="item-price">80/-</span></div>
+                    <div class="item"><span class="item-name">4. Toast Sandwich</span><span class="item-price">60/-</span></div>
+                    <div class="item"><span class="item-name">5. Bread Butter</span><span class="item-price">50/-</span></div>
+                    <div class="item"><span class="item-name">6. Jam Bread Butter</span><span class="item-price">50/-</span></div>
+                </div>
+
+                <div class="category">
+                    <div class="cat-title">SOUP</div>
+                    <div class="item"><span class="item-name">1. Veg. Manchurian</span><span class="item-price">80/-</span></div>
+                    <div class="item"><span class="item-name">2. Veg. Tomato Soup</span><span class="item-price">80/-</span></div>
+                    <div class="item"><span class="item-name">3. Veg. Sweet Corn Soup</span><span class="item-price">80/-</span></div>
+                    <div class="item"><span class="item-name">4. Veg. Soup</span><span class="item-price">80/-</span></div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="column">
+                <div class="category">
+                    <div class="cat-title">SPECIAL ITEMS</div>
+                    <div class="item"><span class="item-name">1. Punjabi Samosa</span><span class="item-price">50/-</span></div>
+                    <div class="item"><span class="item-name">2. Sabudana Vada</span><span class="item-price">60/-</span></div>
+                    <div class="item"><span class="item-name">3. Puri Bhaji</span><span class="item-price">90/-</span></div>
+                    <div class="item"><span class="item-name">4. Sambhar</span><span class="item-price">50/-</span></div>
+                    <div class="item"><span class="item-name">5. Special Bhaji</span><span class="item-price">50/-</span></div>
+                    <div class="item"><span class="item-name">6. Masala Bhaji</span><span class="item-price">50/-</span></div>
+                    <div class="item"><span class="item-name">7. Dal Plate</span><span class="item-price">50/-</span></div>
+                    <div class="item"><span class="item-name">8. Usal Plate</span><span class="item-price">50/-</span></div>
+                    <div class="item"><span class="item-name">9. Panner Pakoda</span><span class="item-price">200/-</span></div>
+                </div>
+
+                <div class="category">
+                    <div class="cat-title">LASSI</div>
+                    <div class="item"><span class="item-name">1. Sweet Lassi</span><span class="item-price">60/-</span></div>
+                    <div class="item"><span class="item-name">2. Salted Lassi</span><span class="item-price">60/-</span></div>
+                    <div class="item"><span class="item-name">3. Butter Milk</span><span class="item-price">30/-</span></div>
+                </div>
+
+                <div class="category">
+                    <div class="cat-title">LUNCH</div>
+                    <div class="item"><span class="item-name">1. Lanch & Dinner <span class="item-note">(Parcel -140)</span></span><span class="item-price">120/-</span></div>
+                    <div class="item"><span class="item-name">2. Special Lunch</span><span class="item-price">160/-</span></div>
+                    <div class="item"><span class="item-name">3. Dal Rice</span><span class="item-price">80/-</span></div>
+                    <div class="item"><span class="item-name">4. Veg Pulav</span><span class="item-price">150/-</span></div>
+                    <div class="item"><span class="item-name">5. Dahi Rice</span><span class="item-price">120/-</span></div>
+                    <div class="item"><span class="item-name">6. Dal Khichdi</span><span class="item-price">160/-</span></div>
+                </div>
+
+                <div class="category">
+                    <div class="cat-title">BIRYANI</div>
+                    <div class="item"><span class="item-name">1. Veg. Biryani</span><span class="item-price">170/-</span></div>
+                    <div class="item"><span class="item-name">2. Hyderabadi Biryani</span><span class="item-price">180/-</span></div>
+                    <div class="item"><span class="item-name">3. Handi Biryani</span><span class="item-price">180/-</span></div>
+                    <div class="item"><span class="item-name">4. Paneer Biryani</span><span class="item-price">200/-</span></div>
+                    <div class="item"><span class="item-name">5. Cheese Biryani</span><span class="item-price">220/-</span></div>
+                    <div class="item"><span class="item-name">6. Veg, Sai Krupa Special Biryani</span><span class="item-price">250/-</span></div>
+                </div>
+
+                <div class="category">
+                    <div class="cat-title">TANDOORI</div>
+                    <div class="item"><span class="item-name">1. Roti</span><span class="item-price">15/-</span></div>
+                    <div class="item"><span class="item-name">2. Butter Roti</span><span class="item-price">20/-</span></div>
+                    <div class="item"><span class="item-name">3. Nan</span><span class="item-price">30/-</span></div>
+                    <div class="item"><span class="item-name">4. Butter Nan</span><span class="item-price">35/-</span></div>
+                    <div class="item"><span class="item-name">5. Kulcha</span><span class="item-price">25/-</span></div>
+                    <div class="item"><span class="item-name">6. Butter Kulcha</span><span class="item-price">30/-</span></div>
+                    <div class="item"><span class="item-name">7. Parotha</span><span class="item-price">25/-</span></div>
+                    <div class="item"><span class="item-name">8. Butter Parotha</span><span class="item-price">30/-</span></div>
+                    <div class="item"><span class="item-name">9. Stuff Parotha</span><span class="item-price">60/-</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
