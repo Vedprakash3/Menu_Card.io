@@ -4,39 +4,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gupta Kitchen - Menu Card</title>
+    <!-- PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
         body { background: #FFF8E1; padding: 15px; }
-      .menu-card { max-width: 1000px; margin: 0 auto; background: white; border: 8px double #E91E63; box-shadow: 0 10px 30px rgba(0,0,0,0.15); overflow: hidden; }
+        
+        /* Download Button */
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #E91E63;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+            z-index: 1000;
+            transition: 0.3s;
+        }
+        .download-btn:hover {
+            background: #C2185B;
+            transform: scale(1.05);
+        }
 
-      .menu-header { text-align: center; padding: 25px 20px 15px; background: #FCE4EC; }
-      .menu-header h1 { font-size: 38px; color: #C2185B; margin-bottom: 5px; }
-      .pure-veg { background: #2E7D32; color: white; display: inline-block; padding: 4px 12px; border-radius: 15px; font-size: 13px; margin-top: 5px; }
-      .address { font-size: 13px; color: #5D4037; margin-top: 6px; font-weight: bold; }
-      .timing { font-size: 13px; color: #5D4037; margin-top: 3px; font-weight: bold; }
+        .menu-card { max-width: 1000px; margin: 0 auto; background: white; border: 8px double #E91E63; box-shadow: 0 10px 30px rgba(0,0,0,0.15); overflow: hidden; }
 
-      /* 2 Column Layout */
-      .menu-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 20px; background: #FFFDE7; }
-      .column { padding: 0 10px; }
+        .menu-header { text-align: center; padding: 25px 20px 15px; background: #FCE4EC; }
+        .menu-header h1 { font-size: 38px; color: #C2185B; margin-bottom: 5px; }
+        .pure-veg { background: #2E7D32; color: white; display: inline-block; padding: 4px 12px; border-radius: 15px; font-size: 13px; margin-top: 5px; }
+        .address { font-size: 13px; color: #5D4037; margin-top: 6px; font-weight: bold; }
+        .timing { font-size: 13px; color: #5D4037; margin-top: 3px; font-weight: bold; }
 
-      /* Category Header - Pink Strip Ab */
-      .category { margin-bottom: 20px; }
-      .cat-title { background: linear-gradient(90deg, #E91E63, #F06292); color: white; padding: 6px 10px; font-size: 18px; font-weight: bold; margin-bottom: 8px; }
+        /* 2 Column Layout */
+        .menu-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 20px; background: #FFFDE7; }
+        .column { padding: 0 10px; }
 
-      .item { display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0; border-bottom: 1px dotted #999; }
-      .item:last-child { border-bottom: none; }
-      .item-name { color: #212121; flex: 1; }
-      .item-price { color: #D32F2F; font-weight: bold; white-space: nowrap; margin-left: 10px; }
-      .item-note { font-size: 11px; color: #666; font-style: italic; }
+        /* Category Header - Pink Strip Ab */
+        .category { margin-bottom: 20px; }
+        .cat-title { background: linear-gradient(90deg, #E91E63, #F06292); color: white; padding: 6px 10px; font-size: 18px; font-weight: bold; margin-bottom: 8px; }
 
-      @media (max-width: 768px) {
-        .menu-body { grid-template-columns: 1fr; }
-        .menu-header h1 { font-size: 32px; }
-      }
+        .item { display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0; border-bottom: 1px dotted #999; }
+        .item:last-child { border-bottom: none; }
+        .item-name { color: #212121; flex: 1; }
+        .item-price { color: #D32F2F; font-weight: bold; white-space: nowrap; margin-left: 10px; }
+        .item-note { font-size: 11px; color: #666; font-style: italic; }
+
+        @media (max-width: 768px) {
+            .menu-body { grid-template-columns: 1fr; }
+            .menu-header h1 { font-size: 32px; }
+            .download-btn { top: 10px; right: 10px; padding: 10px 15px; font-size: 14px; }
+        }
     </style>
 </head>
 <body>
-    <div class="menu-card">
+    <button class="download-btn" onclick="downloadPDF()">📥 Download PDF</button>
+
+    <div class="menu-card" id="menuCard">
         <div class="menu-header">
             <h1>GUPTA KITCHEN</h1>
             <div class="pure-veg">100% PURE VEG</div>
@@ -153,5 +180,24 @@
             </div>
         </div>
     </div>
+
+    <script>
+        function downloadPDF() {
+            const element = document.getElementById('menuCard');
+            const opt = {
+                margin:       0.5,
+                filename:     'Gupta-Kitchen-Menu.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            // Download button hide kar do PDF mein
+            document.querySelector('.download-btn').style.display = 'none';
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Download ke baad button wapas show kar do
+                document.querySelector('.download-btn').style.display = 'block';
+            });
+        }
+    </script>
 </body>
 </html>
